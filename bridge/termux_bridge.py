@@ -24,6 +24,7 @@ ALLOWED = {
     "project_size": ["du", "-sh", str(PROJECT)],
     "git_log": ["git", "-C", str(PROJECT), "log", "-5", "--oneline"],
     "show_backend": ["sed", "-n", "1,260p", str(PROJECT / "kod" / "backend" / "main.py")],
+    "show_backend_tail": ["sed", "-n", "261,520p", str(PROJECT / "kod" / "backend" / "main.py")],
     "show_api": ["sed", "-n", "1,260p", str(PROJECT / "kod" / "backend" / "kod_api.py")],
     "show_requirements": ["sed", "-n", "1,160p", str(PROJECT / "kod" / "backend" / "requirements.txt")],
 }
