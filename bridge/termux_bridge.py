@@ -22,6 +22,8 @@ ALLOWED = {
     "disk_space": ["df", "-h", str(Path.home())],
     "project_size": ["du", "-sh", str(PROJECT)],
     "git_log": ["git", "-C", str(PROJECT), "log", "-5", "--oneline"],
+    "show_backend": ["sed", "-n", "1,260p", str(PROJECT / "kod" / "backend" / "main.py")],
+    "show_requirements": ["sed", "-n", "1,160p", str(PROJECT / "kod" / "backend" / "requirements.txt")],
 }
 
 def api(token, method, path, payload=None):
