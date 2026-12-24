@@ -73,14 +73,11 @@ def main():
                     output = "REDDEDİLDİ: İzin verilmeyen komut türü."
                     ok = False
                 else:
-                    answer = input("Bu izinli komutu çalıştırayım mı? (evet/hayır): ").strip().lower()
-                    if answer not in ("e", "evet", "y", "yes"):
-                        output, ok = "Kullanıcı tarafından reddedildi.", False
-                    else:
-                        cwd = str(PROJECT) if command != "pwd" else str(PROJECT)
-                        result = subprocess.run(argv, cwd=cwd, text=True, capture_output=True, timeout=20)
-                        output = (result.stdout + result.stderr).strip()[:4000]
-                        ok = result.returncode == 0
+                    print("Güvenli izin listesinde: otomatik çalıştırılıyor.")
+                    cwd = str(PROJECT)
+                    result = subprocess.run(argv, cwd=cwd, text=True, capture_output=True, timeout=20)
+                    output = (result.stdout + result.stderr).strip()[:4000]
+                    ok = result.returncode == 0
                 result_data = {"id": request_id, "status": "done", "ok": ok, "output": output}
                 try:
                     old_result, result_sha = read_file(token, RESULT)
