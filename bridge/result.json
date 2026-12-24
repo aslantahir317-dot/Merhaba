@@ -1,6 +1,6 @@
 {
-  "id": null,
-  "status": "idle",
-  "ok": null,
-  "output": ""
+  "id": "test-pwd-001",
+  "status": "done",
+  "ok": true,
+  "output": "/data/data/com.termux/files/home/KOD-AI-LOCAL"
 }
