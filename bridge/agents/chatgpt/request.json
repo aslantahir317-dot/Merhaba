@@ -1,5 +1,5 @@
 {
-  "id": "chatgpt-requirements-20261224-05",
-  "status": "received",
-  "command": "show_requirements"
+  "id": "chatgpt-backend-full-20261224-06",
+  "status": "pending",
+  "command": "show_backend"
 }
