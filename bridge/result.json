@@ -1,6 +1,6 @@
 {
-  "id": "test-pwd-001",
+  "id": "kod-ai-inspect-001",
   "status": "done",
-  "ok": true,
-  "output": "/data/data/com.termux/files/home/KOD-AI-LOCAL"
+  "ok": false,
+  "output": "REDDEDİLDİ: İzin verilmeyen komut türü."
 }
