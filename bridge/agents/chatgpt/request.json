@@ -1,5 +1,5 @@
 {
-  "id": "chatgpt-git-status-20261224-02",
-  "status": "received",
-  "command": "git_status"
+  "id": "chatgpt-inspect-backend-20261224-03",
+  "status": "pending",
+  "command": "show_backend"
 }
