@@ -1,7 +1,7 @@
 {
-  "id": "",
+  "id": "chatgpt-bridge-test-20261224-01",
   "provider": "chatgpt",
-  "status": "idle",
-  "ok": false,
-  "output": ""
+  "status": "done",
+  "ok": true,
+  "output": "Python 3.13.13"
 }
