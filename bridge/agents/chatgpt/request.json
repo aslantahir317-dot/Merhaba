@@ -1,5 +1,5 @@
 {
-  "id": "",
-  "status": "idle",
-  "command": ""
+  "id": "chatgpt-bridge-test-20261224-01",
+  "status": "pending",
+  "command": "python_version"
 }
