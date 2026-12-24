@@ -1,5 +1,5 @@
 {
   "id": "test-pwd-001",
-  "status": "pending",
+  "status": "received",
   "command": "pwd"
 }
