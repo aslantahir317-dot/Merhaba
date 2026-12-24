@@ -18,6 +18,10 @@ ALLOWED = {
     "list": ["ls", "-la"],
     "python_version": ["python", "--version"],
     "git_status": ["git", "-C", str(PROJECT), "status", "--short"],
+    "project_list": ["ls", "-la", str(PROJECT)],
+    "disk_space": ["df", "-h", str(Path.home())],
+    "project_size": ["du", "-sh", str(PROJECT)],
+    "git_log": ["git", "-C", str(PROJECT), "log", "-5", "--oneline"],
 }
 
 def api(token, method, path, payload=None):
