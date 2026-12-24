@@ -1,6 +1,6 @@
 {
-  "id": "kod-ai-inspect-002",
+  "id": "kod-ai-backend-inspect-001",
   "status": "done",
-  "ok": true,
-  "output": "total 46\ndrwx------.  5 u0_a645 u0_a645  3452 Dec 13 20:33 .\ndrwx------. 21 u0_a645 u0_a645  3452 Dec 24 21:24 ..\ndrwx------.  7 u0_a645 u0_a645  3452 Dec 14 22:48 .git\ndrwx------.  3 u0_a645 u0_a645  3452 Dec 13 20:33 .github\n-rw-------.  1 u0_a645 u0_a645 10285 Dec 13 20:33 BUILD-IT-AI-0.4-PARALLEL-TEAM.zip\n-rw-------.  1 u0_a645 u0_a645  9771 Dec 13 20:33 BUILD-IT-AI-0.4-REAL-TEAM-FIX.zip\n-rw-------.  1 u0_a645 u0_a645  2416 Dec 13 20:33 KOD-CORE-ROADMAP.md\ndrwx------.  9 u0_a645 u0_a645  3452 Dec 13 21:24 kod"
+  "ok": false,
+  "output": "REDDEDİLDİ: İzin verilmeyen komut türü."
 }
