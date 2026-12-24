@@ -8,8 +8,9 @@ from pathlib import Path
 import subprocess
 
 REPO = "aslantahir317-dot/Merhaba"
-QUEUE = "bridge/request.json"
-RESULT = "bridge/result.json"
+AGENTS = ("chatgpt", "grok", "deepseek")
+QUEUES = {name: "bridge/agents/" + name + "/request.json" for name in AGENTS}
+RESULTS = {name: "bridge/agents/" + name + "/result.json" for name in AGENTS}
 API = "https://api.github.com"
 PROJECT = Path.home() / "KOD-AI-LOCAL"
 
@@ -59,37 +60,39 @@ def main():
     if not token:
         raise SystemExit("Token girilmedi.")
     print("Bağlantı deneniyor...")
-    read_file(token, QUEUE)
-    print("Bağlandı. Yeni istekler 15 saniyede bir kontrol edilecek. Çıkış: Ctrl+C")
-    last_id = None
+    for name in AGENTS:
+        read_file(token, QUEUES[name])
+        read_file(token, RESULTS[name])
+    print("Bağlandı. ChatGPT / Grok / DeepSeek kuyrukları 15 saniyede bir kontrol edilecek. Çıkış: Ctrl+C")
+    last_ids = {name: None for name in AGENTS}
     while True:
         try:
-            request, queue_sha = read_file(token, QUEUE)
-            request_id = request.get("id")
-            if request.get("status") == "pending" and request_id and request_id != last_id:
+            for name in AGENTS:
+                request, queue_sha = read_file(token, QUEUES[name])
+                request_id = request.get("id")
+                if request.get("status") != "pending" or not request_id or request_id == last_ids[name]:
+                    continue
                 command = request.get("command", "")
-                print("\nYeni istek:", request_id)
+                print("\\nYeni istek [" + name + "]:", request_id)
                 print("Komut türü:", command)
                 argv = ALLOWED.get(command)
                 if argv is None:
-                    output = "REDDEDİLDİ: İzin verilmeyen komut türü."
-                    ok = False
+                    output, ok = "REDDEDİLDİ: İzin verilmeyen komut türü.", False
                 else:
-                    print("Güvenli izin listesinde: otomatik çalıştırılıyor.")
-                    cwd = str(PROJECT)
-                    result = subprocess.run(argv, cwd=cwd, text=True, capture_output=True, timeout=20)
+                    print("Sabit izin listesindeki komut çalıştırılıyor.")
+                    result = subprocess.run(argv, cwd=str(PROJECT), text=True, capture_output=True, timeout=20)
                     output = (result.stdout + result.stderr).strip()[:4000]
                     ok = result.returncode == 0
-                result_data = {"id": request_id, "status": "done", "ok": ok, "output": output}
+                result_data = {"id": request_id, "provider": name, "status": "done", "ok": ok, "output": output}
                 try:
-                    old_result, result_sha = read_file(token, RESULT)
-                    write_file(token, RESULT, result_data, result_sha, "Termux bridge result")
+                    _, result_sha = read_file(token, RESULTS[name])
+                    write_file(token, RESULTS[name], result_data, result_sha, "Termux bridge result: " + name)
                     request["status"] = "received"
-                    write_file(token, QUEUE, request, queue_sha, "Acknowledge Termux bridge request")
-                    print("Sonuç GitHub'a gönderildi.")
+                    write_file(token, QUEUES[name], request, queue_sha, "Acknowledge bridge request: " + name)
+                    print("[" + name + "] Sonuç GitHub’a gönderildi.")
                 except Exception as err:
-                    print("Sonuç gönderilemedi:", err)
-                last_id = request_id
+                    print("[" + name + "] Sonuç gönderilemedi:", err)
+                last_ids[name] = request_id
             time.sleep(15)
         except KeyboardInterrupt:
             print("\nKöprü kapatıldı.")
