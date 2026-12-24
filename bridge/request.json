@@ -1,5 +1,5 @@
 {
-  "id": null,
-  "status": "idle",
-  "command": null
+  "id": "test-pwd-001",
+  "status": "pending",
+  "command": "pwd"
 }
