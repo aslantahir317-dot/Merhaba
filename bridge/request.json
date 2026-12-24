@@ -1,5 +1,5 @@
 {
-  "id": "test-pwd-001",
-  "status": "received",
-  "command": "pwd"
+  "id": "kod-ai-inspect-001",
+  "status": "pending",
+  "command": "project_list"
 }
