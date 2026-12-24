@@ -73,7 +73,7 @@ def main():
                 if request.get("status") != "pending" or not request_id or request_id == last_ids[name]:
                     continue
                 command = request.get("command", "")
-                print("\\nYeni istek [" + name + "]:", request_id)
+                print("\nYeni istek [" + name + "]:", request_id)
                 print("Komut türü:", command)
                 argv = ALLOWED.get(command)
                 if argv is None:
